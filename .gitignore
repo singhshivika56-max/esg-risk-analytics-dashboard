@@ -1,0 +1,16 @@
+# Python cache files
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Data and models
+*.pkl
+data/raw/
+
+# Environment
+.env
+.venv
+
+# IDE files
+.vscode/
+.DS_Store

@@ -1,0 +1,805 @@
+/* ============================================
+   ESG DASHBOARD - PREMIUM MODERN STYLING
+   ============================================ */
+
+/* Root Color Variables */
+:root {
+  --primary-bg: #0B1020;
+  --secondary-bg: #111827;
+  --card-bg: #1A202C;
+  --accent-primary: #00E5A8;
+  --accent-secondary: #3B82F6;
+  --text-primary: #F9FAFB;
+  --text-muted: #9CA3AF;
+  --border-color: #374151;
+  --success-color: #10B981;
+  --warning-color: #F59E0B;
+  --danger-color: #EF4444;
+}
+
+/* Global Styling */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+  background-color: var(--primary-bg);
+  color: var(--text-primary);
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--accent-primary);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #00d499;
+}
+
+/* ============================================
+   MAIN APP CONTAINER
+   ============================================ */
+
+.stApp {
+  background-color: var(--primary-bg);
+  color: var(--text-primary);
+}
+
+.appview-container {
+  padding: 0;
+}
+
+.main {
+  padding: 0;
+}
+
+/* ============================================
+   SIDEBAR STYLING
+   ============================================ */
+
+[data-testid="stSidebar"] {
+  background-color: var(--secondary-bg) !important;
+  border-right: 1px solid var(--border-color);
+}
+
+[data-testid="stSidebar"] > div:first-child {
+  background-color: var(--secondary-bg) !important;
+}
+
+/* ============================================
+   HEADER & TITLE
+   ============================================ */
+
+.stMarkdown h1 {
+  color: var(--text-primary) !important;
+  font-size: 2.5rem !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.5rem !important;
+  background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.stMarkdown h2 {
+  color: var(--text-primary) !important;
+  font-size: 1.75rem !important;
+  font-weight: 700 !important;
+  margin-top: 1.5rem !important;
+  margin-bottom: 1rem !important;
+}
+
+.stMarkdown h3 {
+  color: var(--accent-primary) !important;
+  font-size: 1.25rem !important;
+  font-weight: 600 !important;
+  margin-top: 1rem !important;
+  margin-bottom: 0.75rem !important;
+}
+
+.stMarkdown h4 {
+  color: var(--text-primary) !important;
+  font-size: 1rem !important;
+  font-weight: 600 !important;
+}
+
+/* ============================================
+   PREMIUM KPI CARDS
+   ============================================ */
+
+.kpi-card {
+  background: linear-gradient(135deg, rgba(26, 32, 44, 0.8), rgba(31, 41, 55, 0.6)) !important;
+  border: 1px solid rgba(59, 130, 246, 0.2) !important;
+  border-radius: 16px !important;
+  padding: 1.75rem !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3) !important;
+  transition: all 0.3s cubic-bezier(0.23, 1, 0.320, 1) !important;
+  position: relative !important;
+  overflow: hidden !important;
+}
+
+.kpi-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+  transition: left 0.5s;
+}
+
+.kpi-card:hover {
+  border-color: rgba(0, 229, 168, 0.5) !important;
+  box-shadow: 0 12px 48px rgba(0, 229, 168, 0.15), 0 0 32px rgba(59, 130, 246, 0.1) !important;
+  transform: translateY(-4px) !important;
+}
+
+.kpi-card:hover::before {
+  left: 100%;
+}
+
+.kpi-label {
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.5rem;
+}
+
+.kpi-value {
+  color: var(--accent-primary);
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.kpi-change {
+  color: var(--success-color);
+  font-size: 0.875rem;
+  margin-top: 0.5rem;
+  font-weight: 500;
+}
+
+/* ============================================
+   METRIC STYLING
+   ============================================ */
+
+[data-testid="stMetricContainer"] {
+  background-color: transparent;
+  border: none;
+  padding: 0;
+}
+
+[data-testid="stMetricContainer"] > div:first-child {
+  background: linear-gradient(135deg, rgba(26, 32, 44, 0.7), rgba(31, 41, 55, 0.5)) !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  border: 1.5px solid rgba(0, 229, 168, 0.25) !important;
+  border-radius: 16px !important;
+  padding: 1.5rem !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3), 
+              inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
+  transition: all 0.4s cubic-bezier(0.23, 1, 0.320, 1) !important;
+  animation: cardEnter 0.6s ease-out !important;
+  position: relative !important;
+  overflow: hidden !important;
+}
+
+[data-testid="stMetricContainer"] > div:first-child::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(0, 229, 168, 0.1), transparent);
+  pointer-events: none;
+}
+
+[data-testid="stMetricContainer"] > div:first-child::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+  animation: shimmer 3s infinite;
+}
+
+[data-testid="stMetricContainer"] > div:first-child:hover {
+  border-color: rgba(0, 229, 168, 0.6) !important;
+  background: linear-gradient(135deg, rgba(26, 32, 44, 0.85), rgba(59, 130, 246, 0.15)) !important;
+  box-shadow: 0 12px 48px rgba(0, 229, 168, 0.25), 
+              0 0 40px rgba(59, 130, 246, 0.15),
+              inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
+  transform: translateY(-6px) !important;
+  animation: glowPulse 2s ease-in-out;
+}
+
+[data-testid="stMetricLabel"] {
+  color: var(--text-muted) !important;
+  font-size: 0.875rem !important;
+  font-weight: 500 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+  margin-bottom: 0.75rem !important;
+}
+
+[data-testid="stMetricValue"] {
+  background: linear-gradient(135deg, #00E5A8, #3B82F6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-size: 2.25rem !important;
+  font-weight: 900 !important;
+  letter-spacing: -0.02em !important;
+  animation: countUp 0.8s ease-out !important;
+}
+
+/* ============================================
+   TABS STYLING
+   ============================================ */
+
+[data-testid="stTabs"] {
+  background-color: transparent;
+}
+
+[role="tablist"] {
+  background-color: transparent;
+  border-bottom: 2px solid var(--border-color);
+  padding: 0 1rem;
+}
+
+[role="tab"] {
+  color: var(--text-muted) !important;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.875rem;
+  letter-spacing: 0.05em;
+  padding: 1rem 1.5rem !important;
+  border: none !important;
+  border-bottom: 3px solid transparent;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+[role="tab"]:hover {
+  color: var(--accent-primary) !important;
+}
+
+[role="tab"][aria-selected="true"] {
+  color: var(--accent-primary) !important;
+  border-bottom-color: var(--accent-primary) !important;
+}
+
+[role="tabpanel"] {
+  background-color: transparent;
+  border: none;
+  padding: 1.5rem 0;
+}
+
+/* ============================================
+   CHARTS & PLOTLY
+   ============================================ */
+
+.plotly-container {
+  background-color: var(--secondary-bg) !important;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  padding: 1rem;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+}
+
+.js-plotly-plot {
+  filter: brightness(1.05) !important;
+}
+
+/* Chart Wrapper with Glassmorphism */
+.chart-wrapper {
+  background: linear-gradient(135deg, rgba(26, 32, 44, 0.5), rgba(31, 41, 55, 0.4)) !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+  border: 1px solid rgba(0, 229, 168, 0.15) !important;
+  border-radius: 12px !important;
+  padding: 1rem !important;
+  transition: all 0.3s ease !important;
+}
+
+.chart-wrapper:hover {
+  border-color: rgba(0, 229, 168, 0.3) !important;
+  background: linear-gradient(135deg, rgba(26, 32, 44, 0.7), rgba(31, 41, 55, 0.5)) !important;
+  box-shadow: 0 8px 24px rgba(0, 229, 168, 0.1) !important;
+}
+
+/* Icon Styling */
+.icon-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.section-icon {
+  font-size: 1.5rem;
+  display: inline-block;
+  margin-right: 0.5rem;
+  filter: drop-shadow(0 2px 4px rgba(0, 229, 168, 0.2));
+  animation: float 3s ease-in-out infinite;
+}
+
+.metric-icon {
+  font-size: 2rem;
+  display: inline-block;
+  margin-right: 0.75rem;
+  filter: drop-shadow(0 2px 6px rgba(0, 229, 168, 0.3));
+}
+
+.kpi-icon {
+  font-size: 1.75rem;
+  text-align: center;
+  margin-bottom: 0.5rem;
+  filter: drop-shadow(0 2px 8px rgba(0, 229, 168, 0.4));
+  animation: float 4s ease-in-out infinite;
+}
+
+/* ============================================
+   BUTTONS STYLING
+   ============================================ */
+
+.stButton > button {
+  background: linear-gradient(135deg, var(--accent-primary), #00d499) !important;
+  background-size: 200% 200%;
+  color: #000 !important;
+  border: none !important;
+  border-radius: 10px !important;
+  font-weight: 700 !important;
+  font-size: 0.95rem !important;
+  padding: 0.75rem 1.5rem !important;
+  transition: all 0.4s cubic-bezier(0.23, 1, 0.320, 1) !important;
+  box-shadow: 0 4px 16px rgba(0, 229, 168, 0.2),
+              inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  position: relative;
+  overflow: hidden;
+}
+
+.stButton > button::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.3), transparent);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.stButton > button:hover {
+  box-shadow: 0 12px 32px rgba(0, 229, 168, 0.5),
+              0 0 40px rgba(0, 229, 168, 0.2),
+              inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;
+  transform: translateY(-4px) scale(1.02) !important;
+  background-position: 100% 0;
+}
+
+.stButton > button::before {
+  animation: shimmer 0.6s ease-out;
+  opacity: 1;
+}
+
+.stButton > button:active {
+  transform: translateY(-2px) scale(1) !important;
+  box-shadow: 0 6px 20px rgba(0, 229, 168, 0.3) !important;
+}
+
+/* ============================================
+   INPUT FIELDS STYLING
+   ============================================ */
+
+.stTextInput > div > div > input,
+.stNumberInput > div > div > input,
+.stSelectbox > div > div > select,
+.stMultiSelect > div > div > div,
+.stSlider > div > div > div {
+  background: linear-gradient(135deg, rgba(26, 32, 44, 0.7), rgba(31, 41, 55, 0.5)) !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+  border: 1.5px solid rgba(0, 229, 168, 0.2) !important;
+  color: var(--text-primary) !important;
+  border-radius: 10px !important;
+  font-size: 0.95rem !important;
+  padding: 0.75rem !important;
+  transition: all 0.3s cubic-bezier(0.23, 1, 0.320, 1) !important;
+  font-family: 'Inter', sans-serif !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.stTextInput > div > div > input:focus,
+.stNumberInput > div > div > input:focus,
+.stSelectbox > div > div > select:focus,
+.stMultiSelect > div > div > div:focus {
+  border-color: var(--accent-primary) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1),
+              0 0 0 3px rgba(0, 229, 168, 0.15),
+              0 0 20px rgba(0, 229, 168, 0.2) !important;
+  outline: none !important;
+  background: linear-gradient(135deg, rgba(26, 32, 44, 0.85), rgba(59, 130, 246, 0.1)) !important;
+}
+
+.stSelectbox > div > div > select:hover,
+.stNumberInput > div > div > input:hover,
+.stTextInput > div > div > input:hover {
+  border-color: rgba(0, 229, 168, 0.5) !important;
+  background: linear-gradient(135deg, rgba(26, 32, 44, 0.8), rgba(31, 41, 55, 0.6)) !important;
+}
+
+/* ============================================
+   DATAFRAME STYLING
+   ============================================ */
+
+[data-testid="stDataFrame"] {
+  background-color: transparent !important;
+}
+
+.stDataFrame > div {
+  background-color: var(--secondary-bg) !important;
+  border: 1px solid var(--border-color) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2) !important;
+}
+
+table {
+  background-color: var(--secondary-bg) !important;
+  color: var(--text-primary) !important;
+  border-collapse: collapse;
+}
+
+thead {
+  background-color: var(--card-bg) !important;
+  border-bottom: 2px solid var(--border-color) !important;
+}
+
+thead th {
+  color: var(--accent-primary) !important;
+  font-weight: 700 !important;
+  text-transform: uppercase;
+  font-size: 0.875rem;
+  letter-spacing: 0.05em;
+  padding: 1rem !important;
+}
+
+tbody tr {
+  border-bottom: 1px solid var(--border-color) !important;
+  transition: all 0.2s ease;
+}
+
+tbody tr:hover {
+  background-color: rgba(0, 229, 168, 0.05) !important;
+}
+
+tbody td {
+  color: var(--text-primary) !important;
+  padding: 0.75rem 1rem !important;
+}
+
+/* ============================================
+   SECTION DIVIDERS
+   ============================================ */
+
+.section-divider {
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent-primary), transparent);
+  margin: 2rem 0;
+  border-radius: 1px;
+  animation: slideInLeft 0.8s ease-out;
+}
+
+/* ============================================
+   ADVANCED GLASSMORPHISM CONTAINERS
+   ============================================ */
+
+.glass-card {
+  background: linear-gradient(135deg, rgba(26, 32, 44, 0.7), rgba(31, 41, 55, 0.5)) !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  border: 1.5px solid rgba(0, 229, 168, 0.25) !important;
+  border-radius: 16px !important;
+  padding: 1.5rem !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3),
+              inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
+  position: relative;
+  overflow: hidden;
+  animation: cardEnter 0.6s ease-out;
+}
+
+.glass-card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(0, 229, 168, 0.1), transparent);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.glass-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+  animation: shimmer 3s infinite;
+  z-index: 0;
+}
+
+.glass-card:hover {
+  border-color: rgba(0, 229, 168, 0.6) !important;
+  background: linear-gradient(135deg, rgba(26, 32, 44, 0.85), rgba(59, 130, 246, 0.15)) !important;
+  box-shadow: 0 12px 48px rgba(0, 229, 168, 0.25),
+              0 0 40px rgba(59, 130, 246, 0.15),
+              inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
+  transform: translateY(-6px);
+}
+
+.glass-card-glow {
+  background: linear-gradient(135deg, rgba(26, 32, 44, 0.7), rgba(59, 130, 246, 0.2)) !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  border: 2px solid rgba(0, 229, 168, 0.3) !important;
+  border-radius: 16px !important;
+  padding: 2rem !important;
+  box-shadow: 0 0 30px rgba(0, 229, 168, 0.2),
+              0 8px 32px rgba(0, 0, 0, 0.3),
+              inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
+  animation: glowPulse 3s ease-in-out;
+}
+
+.glass-card-minimal {
+  background: rgba(26, 32, 44, 0.5) !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+  border: 1px solid rgba(0, 229, 168, 0.15) !important;
+  border-radius: 12px !important;
+  padding: 1rem !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  transition: all 0.3s ease;
+}
+
+.glass-card-minimal:hover {
+  border-color: rgba(0, 229, 168, 0.4) !important;
+  background: rgba(26, 32, 44, 0.7) !important;
+  box-shadow: 0 4px 16px rgba(0, 229, 168, 0.1),
+              inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.animated-metric {
+  animation: cardEnter 0.6s ease-out,
+             float 4s ease-in-out 0.6s infinite;
+}
+
+.metric-accent {
+  background: linear-gradient(135deg, #00E5A8, #3B82F6);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradientShift 3s ease infinite;
+}
+
+/* ============================================
+   SIDEBAR SECTIONS
+   ============================================ */
+
+.sidebar-section {
+  margin-bottom: 1.5rem;
+}
+
+.sidebar-section-title {
+  color: var(--accent-primary);
+  font-weight: 700;
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+/* ============================================
+   ANIMATIONS
+   ============================================ */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes glow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(0, 229, 168, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(0, 229, 168, 0.6);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Advanced KPI Card Animations */
+@keyframes cardEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(30px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes cardHover {
+  0% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-8px) scale(1.02);
+  }
+  100% {
+    transform: translateY(-8px) scale(1.02);
+  }
+}
+
+@keyframes glowPulse {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(0, 229, 168, 0.2), 
+                0 8px 32px rgba(0, 0, 0, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(0, 229, 168, 0.4), 
+                0 12px 48px rgba(0, 229, 168, 0.15);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    left: -100%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+@keyframes borderGlow {
+  0%, 100% {
+    border-color: rgba(0, 229, 168, 0.2);
+    box-shadow: 0 0 20px rgba(0, 229, 168, 0.1);
+  }
+  50% {
+    border-color: rgba(0, 229, 168, 0.6);
+    box-shadow: 0 0 40px rgba(0, 229, 168, 0.3);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes countUp {
+  from {
+    opacity: 0.5;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.stMarkdown {
+  animation: fadeIn 0.5s ease-out;
+}
+
+/* ============================================
+   TEXT STYLING
+   ============================================ */
+
+.stMarkdown p {
+  color: var(--text-primary);
+  line-height: 1.6;
+  font-size: 0.95rem;
+}
+
+.stMarkdown em {
+  color: var(--text-muted);
+}
+
+.stMarkdown strong {
+  color: var(--accent-primary);
+  font-weight: 700;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+
+@media (max-width: 768px) {
+  [data-testid="stSidebar"] {
+    width: 100% !important;
+  }
+
+  .stMarkdown h1 {
+    font-size: 1.75rem !important;
+  }
+
+  .kpi-value {
+    font-size: 1.5rem;
+  }
+}
